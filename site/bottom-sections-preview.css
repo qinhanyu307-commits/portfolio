@@ -1,10 +1,13 @@
 /* Original recognition scene follows the work pin spacer. */
 main > #recognitions { display: block !important; order: 4; flex-shrink: 0; }
 #recognitions img, #recognitions video { filter: invert(1) !important; }
-/* Cancel the global inversion for the red footer type and accents only. */
+/* Cancel the global inversion for the footer palette. */
 main > footer {
   display: flex !important; order: 5; flex-shrink: 0;
   background-color: #fff !important; filter: invert(1); box-sizing: border-box;
+}
+main > footer :is(.footer-name, [data-footer-field="address"], [data-footer-field="copyright"]) {
+  color: #000 !important;
 }
 main > footer > video,
 main > footer > div[style*="background"] { filter: invert(1); }
