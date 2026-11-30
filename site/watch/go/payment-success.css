@@ -14,12 +14,17 @@
   left: 20.208333%;
   width: 23.958333%;
   aspect-ratio: 460 / 113;
-  visibility: hidden;
   pointer-events: none;
 }
 
-.payment-success-motion.is-playing {
-  visibility: visible;
+.payment-success-decor {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .payment-success-motion {
+    visibility: hidden;
+  }
 }
 
 .payment-success-motion.is-playing .payment-success-decor {

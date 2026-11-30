@@ -20,11 +20,22 @@
     part.append(stage);
 
     let visible = false;
+    let startTimer;
     const update = () => {
-      stage.classList.toggle('is-playing', visible && !document.hidden && !reducedMotion.matches);
+      if (!visible || document.hidden || reducedMotion.matches) {
+        clearTimeout(startTimer);
+        startTimer = undefined;
+        stage.classList.remove('is-playing');
+        return;
+      }
+      if (startTimer !== undefined || stage.classList.contains('is-playing')) return;
+      startTimer = setTimeout(() => {
+        startTimer = undefined;
+        stage.classList.add('is-playing');
+      }, 10000);
     };
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.intersectionRatio >= .35;
       update();
     }, {threshold: .35});
     observer.observe(stage);
