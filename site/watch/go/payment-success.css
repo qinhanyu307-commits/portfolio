@@ -17,38 +17,17 @@
   pointer-events: none;
 }
 
-.payment-success-decor {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .payment-success-motion {
-    visibility: hidden;
-  }
-}
-
-.payment-success-motion.is-playing .payment-success-decor {
-  animation: payment-success-emerge .78s var(--delay) cubic-bezier(.19, .74, .26, 1) both;
-}
-
-.payment-success-motion.is-playing .payment-success-spin {
+.payment-success-spin {
   transform-origin: 0 0;
-  animation: payment-success-turn var(--spin-duration) 1.2s linear infinite;
-}
-
-@keyframes payment-success-emerge {
-  0% {
-    opacity: 0;
-    transform: translate(var(--from-x), var(--from-y)) scale(.42);
-  }
-
-  24% { opacity: 1; }
-
-  76% { transform: translate(0, -5px); }
-
-  100% { transform: translate(0, 0); }
+  animation: payment-success-turn var(--spin-duration) linear infinite;
 }
 
 @keyframes payment-success-turn {
   to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .payment-success-motion {
+    display: none;
+  }
 }
