@@ -1,0 +1,49 @@
+#part-4 {
+  position: relative;
+}
+
+#payment-success {
+  position: absolute;
+  top: 84.8%;
+  scroll-margin-top: 64px;
+}
+
+.payment-success-motion {
+  position: absolute;
+  top: 86.007%;
+  left: 20.208333%;
+  width: 23.958333%;
+  aspect-ratio: 460 / 113;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.payment-success-motion.is-playing {
+  visibility: visible;
+}
+
+.payment-success-motion.is-playing .payment-success-decor {
+  animation: payment-success-emerge .78s var(--delay) cubic-bezier(.19, .74, .26, 1) both;
+}
+
+.payment-success-motion.is-playing .payment-success-spin {
+  transform-origin: 0 0;
+  animation: payment-success-turn var(--spin-duration) 1.2s linear infinite;
+}
+
+@keyframes payment-success-emerge {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(.42);
+  }
+
+  24% { opacity: 1; }
+
+  76% { transform: translate(0, -5px); }
+
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes payment-success-turn {
+  to { transform: rotate(360deg); }
+}
