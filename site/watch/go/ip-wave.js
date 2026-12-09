@@ -33,9 +33,9 @@
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;gl.useProgram(program);
   const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
   const position=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-  const source=document.createElement('canvas');source.width=width;source.height=height;source.getContext('2d').drawImage(art,left,top,width,height,0,0,width,height);
+  const bitmap=await createImageBitmap(art);const source=document.createElement('canvas');source.width=width;source.height=height;source.getContext('2d').drawImage(bitmap,left*bitmap.width/1920,top*bitmap.height/Number(art.getAttribute('height')),width*bitmap.width/1920,height*bitmap.height/Number(art.getAttribute('height')),0,0,width,height);bitmap.close();
   const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
-  const stage=document.createElement('div');stage.className='ip-wave-stage';stage.style.top=top/art.naturalHeight*100+'%';stage.setAttribute('role','img');stage.setAttribute('aria-label','粉色 IP 自然挥手，身体轻轻晃动，前方毛玻璃持续保留');stage.append(canvas);
+  const stage=document.createElement('div');stage.className='ip-wave-stage';stage.style.top=top/Number(art.getAttribute('height'))*100+'%';stage.setAttribute('role','img');stage.setAttribute('aria-label','粉色 IP 自然挥手，身体轻轻晃动，前方毛玻璃持续保留');stage.append(canvas);
   const time=gl.getUniformLocation(program,'time');let visible=false,frame=0,start=performance.now();const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const draw=now=>{gl.uniform1f(time,reduced.matches?0:(now-start)/1000);gl.drawArrays(gl.TRIANGLES,0,6);if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(draw);};
   const update=()=>{cancelAnimationFrame(frame);stage.classList.toggle('is-waving',visible&&!document.hidden&&!reduced.matches);draw(performance.now());};

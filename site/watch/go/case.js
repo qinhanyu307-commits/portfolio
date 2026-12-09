@@ -1,5 +1,7 @@
 (() => {
  const embedded=parent!==window&&new URLSearchParams(location.search).get('embedded')==='1';
+ // The shell can reveal the document without waiting for full-resolution media.
+ if(embedded)parent.postMessage({type:'portfolio-case-ready'},location.origin);
  const close=event=>{
   if(embedded){event?.preventDefault();parent.postMessage({type:'portfolio-close-video'},location.origin);return;}
   try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event?.preventDefault();history.back();}}catch{}

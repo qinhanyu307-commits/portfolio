@@ -2,8 +2,8 @@
  const part=document.getElementById('part-10'),art=part?.querySelector('img');if(!art)return;
  const left=1180,top=130,width=180,height=230;
  async function mount(){
-  await art.decode();if(part.querySelector('.case-star-motion'))return;
-  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(art,left,top,width,height,0,0,width,height);
+  await art.decode();if(part.querySelector('.case-star-motion'))return;const bitmap=await createImageBitmap(art);
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,left*bitmap.width/1920,top*bitmap.height/Number(art.getAttribute('height')),width*bitmap.width/1920,height*bitmap.height/Number(art.getAttribute('height')),0,0,width,height);bitmap.close();
   const data=ctx.getImageData(0,0,width,height),clear=ctx.createImageData(width,height);
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
    const i=(y*width+x)*4,inside=y<170||x<100;
@@ -15,7 +15,7 @@
    data.data[i+3]=Math.round(alpha*255);
   }
   ctx.putImageData(clear,0,0);const erased=canvas.toDataURL('image/png');ctx.putImageData(data,0,0);const star=canvas.toDataURL('image/png');
-  const stage=document.createElement('div');stage.className='case-star-motion';stage.style.top=top/art.naturalHeight*100+'%';stage.setAttribute('role','img');stage.setAttribute('aria-label','金属星星按参考视频节奏缩小、放大回弹并循环');
+  const stage=document.createElement('div');stage.className='case-star-motion';stage.style.top=top/Number(art.getAttribute('height'))*100+'%';stage.setAttribute('role','img');stage.setAttribute('aria-label','金属星星按参考视频节奏缩小、放大回弹并循环');
   const cover=document.createElement('img'),sprite=document.createElement('img');cover.src=erased;sprite.src=star;cover.alt=sprite.alt='';sprite.className='case-star-sprite';stage.append(cover,sprite);part.classList.add('has-star-motion');part.append(stage);
   // Reference loop: hold, contract, overshoot and settle. Approximately 17 frames at 30 fps.
   const animation=sprite.animate([

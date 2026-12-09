@@ -17,7 +17,7 @@
  }
  async function mount(){
   await art.decode();if(part.querySelector('.trust-circle-stage'))return;
-  const stage=document.createElement('div');stage.className='trust-circle-stage';stage.style.top=(4415/art.naturalHeight*100)+'%';stage.dataset.state='ready';stage.dataset.duration='4000';
+  const stage=document.createElement('div');stage.className='trust-circle-stage';stage.style.top=(4415/Number(art.getAttribute('height'))*100)+'%';stage.dataset.state='ready';stage.dataset.duration='4000';
   const svg=node('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'信息多维度透明化、建立视觉可信度、增强交易安全提醒，共同提升用户信任感'});
   svg.append(node('rect',{width,height,fill:'#000'}),node('rect',{width,height,rx:110,fill:'#121212'}));
   const defs=node('defs');circles.forEach((circle,index)=>{const clip=node('clipPath',{id:`trust-overlap-${index}`});clip.append(node('circle',{cx:circle.x,cy:circle.y,r:circle.r}));defs.append(clip);});svg.append(defs);

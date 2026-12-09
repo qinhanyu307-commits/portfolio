@@ -95,10 +95,16 @@
   // Cancel the site's root inversion for the color sheet and case artwork.
   shell.style.cssText='position:fixed;inset:0;width:100%;height:100dvh;z-index:2147483647;background:transparent;filter:invert(1);overflow:hidden';
   study=document.createElement('iframe');study.title=config.title;study.allow='autoplay; fullscreen; picture-in-picture';study.allowFullscreen=true;study.style.cssText='display:block;width:100%;height:100%;border:0;opacity:0';
-  const loaded=new Promise(resolve=>study.addEventListener('load',resolve,{once:true}));
+  const openingFrame=study;
+  const loaded=new Promise(resolve=>{
+   let timer;
+   const done=()=>{clearTimeout(timer);openingFrame.removeEventListener('load',done);window.removeEventListener('message',ready);resolve();};
+   const ready=event=>{if(event.origin===location.origin&&event.source===openingFrame.contentWindow&&event.data?.type==='portfolio-case-ready')done();};
+   openingFrame.addEventListener('load',done,{once:true});window.addEventListener('message',ready);timer=setTimeout(done,4500);
+  });
   const embedded=new URL(url);embedded.searchParams.set('embedded','1');if(revision)embedded.searchParams.set('v',revision);study.src=embedded.href;
   shell.append(study,colorSheet(config.color));document.body.append(shell);phase='opening';shell.dataset.phase=phase;closePending=false;
-  await Promise.all([wipe(true),Promise.race([loaded,new Promise(resolve=>setTimeout(resolve,4500))])]);
+  await Promise.all([wipe(true),loaded]);
   await holdFullColor();
   shell.style.background='#000';study.style.opacity='1';study.contentWindow?.postMessage({type:'portfolio-go-case-enter'},location.origin);
   await wipe(false);phase='open';shell.dataset.phase=phase;

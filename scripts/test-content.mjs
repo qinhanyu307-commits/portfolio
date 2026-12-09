@@ -43,3 +43,5 @@ player.projects[3].linkTarget='_top';assert.throws(()=>validateContent(player));
 console.log('Video link passed: same-tab target, saved player URL, cover preservation without hover video and invalid target rejection.');
 
 await import("./test-work-media.mjs");
+
+await import("./test-case-delivery.mjs");

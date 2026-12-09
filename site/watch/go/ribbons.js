@@ -6,10 +6,10 @@
  const ns='http://www.w3.org/2000/svg';
  const element=(tag,attributes={})=>{const node=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);return node;};
  // Sample the existing mascot in ribbon coordinates; the original artwork stays untouched.
- function mascot(art,angle,originY,background){
+ function mascot(bitmap,angle,originY,background,artHeight){
   const canvas=document.createElement('canvas');canvas.width=64;canvas.height=100;
   const ctx=canvas.getContext('2d',{willReadFrequently:true}),radians=angle*Math.PI/180,c=Math.cos(radians),s=Math.sin(radians);
-  ctx.setTransform(c,-s,s,c,-s*originY-268,-c*originY+18);ctx.drawImage(art,0,0);ctx.resetTransform();
+  ctx.setTransform(c,-s,s,c,-s*originY-268,-c*originY+18);ctx.drawImage(bitmap,0,0,1920,artHeight);ctx.resetTransform();
   const pixels=ctx.getImageData(0,0,64,100),data=pixels.data,seen=new Uint8Array(6400),queue=[];
   const similar=(at,color)=>Math.max(...color.map((v,i)=>Math.abs(data[at+i]-v)))<35;
   const clearable=index=>{const at=index*4;return similar(at,background)||similar(at,[247,247,249])||data[at+3]===0;};
@@ -19,8 +19,8 @@
   ctx.putImageData(pixels,0,0);return canvas.toDataURL('image/png');
  }
  async function mount(part,art,config){
-  await art.decode();if(part.querySelector('.case-ribbons'))return;
-  const stage=document.createElement('div');stage.className='case-ribbons';stage.dataset.part=config.id;stage.style.top=(config.top/art.naturalHeight*100)+'%';stage.setAttribute('role','img');stage.setAttribute('aria-label','两条交叉彩带，YOUZHI PET DESIGN 文字与品牌图标反向循环滚动');
+  await art.decode();if(part.querySelector('.case-ribbons'))return;const bitmap=await createImageBitmap(art);
+  const stage=document.createElement('div');stage.className='case-ribbons';stage.dataset.part=config.id;stage.style.top=(config.top/Number(art.getAttribute('height'))*100)+'%';stage.setAttribute('role','img');stage.setAttribute('aria-label','两条交叉彩带，YOUZHI PET DESIGN 文字与品牌图标反向循环滚动');
   const svg=element('svg',{viewBox:'0 0 1920 470','aria-hidden':'true'}),defs=element('defs');svg.append(defs);
   const clipId=`case-ribbon-${config.id}-mascot-clip`;
   const mascotClip=element('clipPath',{id:clipId});mascotClip.append(element('ellipse',{cx:300,cy:45,rx:28,ry:29}),element('path',{d:'M307 -8L289 27H309Z'}));defs.append(mascotClip);
@@ -36,14 +36,14 @@
   for(const ribbon of [{name:'pink',angle:10,origin:config.pink,color:'#fbabce',mascotBackground:[251,171,206]},{name:'black',angle:-2.15,origin:config.black,color:'#171717',mascotBackground:[23,23,23]}]){
    const symbol=element('g',{id:`case-ribbon-${config.id}-${ribbon.name}-motif`});
    const text=element('text',{x:0,y:55,fill:'#fff','font-family':'Arial, Helvetica, sans-serif','font-size':30,'font-weight':700,'letter-spacing':'-.6'});text.textContent='YOUZHI PET DESIGN';
-   symbol.append(text,element('image',{x:268,y:-18,width:64,height:100,'clip-path':`url(#${clipId})`,href:mascot(art,ribbon.angle,ribbon.origin,ribbon.mascotBackground)}));defs.append(symbol);
+   symbol.append(text,element('image',{x:268,y:-18,width:64,height:100,'clip-path':`url(#${clipId})`,href:mascot(bitmap,ribbon.angle,ribbon.origin,ribbon.mascotBackground,Number(art.getAttribute('height')))}));defs.append(symbol);
    const band=element('g',{transform:`translate(0 ${ribbon.origin-config.top}) rotate(${ribbon.angle})`});
    band.append(element('rect',{x:-800,y:0,width:3520,height:80,fill:ribbon.color}));
    const ink=element('g',{class:`case-ribbon-ink case-ribbon-ink--${ribbon.name}`});
    for(let i=-2;i<8;i++)ink.append(element('use',{href:`#case-ribbon-${config.id}-${ribbon.name}-motif`,x:i*400}));
    band.append(ink);svg.append(band);
   }
-  stage.append(svg);part.classList.add('has-case-ribbons');part.append(stage);
+  bitmap.close();stage.append(svg);part.classList.add('has-case-ribbons');part.append(stage);
   let inView=false;const update=()=>stage.classList.toggle('is-running',inView&&!document.hidden);
   const view=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;update();},{rootMargin:'100px'});view.observe(stage);document.addEventListener('visibilitychange',update);
  }
