@@ -24,8 +24,8 @@ export function renderContent(text,rel,content,defaults){
     if((workText.match(/children:e\.description/g)||[]).length!==2)throw Error('作品简介模板数量不一致。');
     text=text.slice(0,workStart)+workText.replaceAll('children:e.description','children:'+paragraphChildren)+text.slice(workEnd);
     text=text.replace('src:e.video,muted:!0','src:e.video||void 0,muted:!0');
-    text=text.replace('r&&(r.currentTime=0,r.play().catch(()=>{}),l.Ay.to(r,{opacity:1,duration:.4})),n&&l.Ay.to(n,{opacity:0,duration:.4})','r&&g[e].video&&(l.Ay.killTweensOf(r),n&&l.Ay.killTweensOf(n),r.muted=!0,r.playbackRate=g[e].previewPlaybackRate||1,r.play().catch(()=>{}),l.Ay.to(r,{opacity:1,duration:.4})),g[e].video&&n&&l.Ay.to(n,{opacity:0,duration:.4})');
-    text=text.replace('t&&l.Ay.to(t,{opacity:0,duration:.4,onComplete:()=>t.pause()}),r&&l.Ay.to(r,{opacity:1,duration:.4})','t&&(l.Ay.killTweensOf(t),t.pause(),l.Ay.to(t,{opacity:0,duration:.4})),r&&(l.Ay.killTweensOf(r),l.Ay.to(r,{opacity:1,duration:.4}))');
+    text=text.replace('r&&(r.currentTime=0,r.play().catch(()=>{}),l.Ay.to(r,{opacity:1,duration:.4})),n&&l.Ay.to(n,{opacity:0,duration:.4})','r&&g[e].video&&window.__PORTFOLIO_START_PREVIEW__?.(r,n,g[e].previewPlaybackRate||1,l.Ay)');
+    text=text.replace('t&&l.Ay.to(t,{opacity:0,duration:.4,onComplete:()=>t.pause()}),r&&l.Ay.to(r,{opacity:1,duration:.4})','window.__PORTFOLIO_STOP_PREVIEW__?.(t,r,l.Ay)');
     text=text.replaceAll('window.open("https://www.hellohello.is"+e.href','window.open(e.href');
     text=text.replaceAll('onClick:()=>window.open(e.href,"_blank","noopener,noreferrer")','onClick:()=>{e.href&&window.open(e.href,e.linkTarget||"_blank","noopener,noreferrer")}');
     text=text.replaceAll('window.open(e.href,"_blank","noopener,noreferrer")','window.open(e.href,e.linkTarget||"_blank","noopener,noreferrer")');

@@ -22,12 +22,12 @@ function o(){
    if(disposed||finished.current||document.hidden||pending)return;
    if(video.error)video.load();
    pending=true;
-   try{Promise.resolve(video.play()).catch(()=>{if(!disposed&&!finished.current)setBlocked(true);}).finally(()=>{pending=false;});}
-   catch{pending=false;setBlocked(true);}
+   try{Promise.resolve(video.play()).catch(error=>{if(!disposed&&!finished.current&&error.name!=='AbortError')finish();}).finally(()=>{pending=false;});}
+   catch{pending=false;finish();}
   };
   retry.current=attempt;
   const playing=()=>{idle=0;setBlocked(false);};
-  const error=()=>{setBlocked(true);};
+  const error=()=>{finish();};
   const foreground=()=>{lastTick=performance.now();if(!document.hidden)attempt();};
   video.addEventListener('ended',finish);video.addEventListener('playing',playing);video.addEventListener('error',error);
   video.addEventListener('canplay',attempt);document.addEventListener('visibilitychange',foreground);window.addEventListener('pageshow',foreground);
@@ -38,6 +38,8 @@ function o(){
    if(video.currentTime>lastTime+.01){idle=0;lastTime=video.currentTime;}else idle+=delta;
    if(video.ended){finish();return;}
    if(idle>2500)setBlocked(true);
+   // An unavailable intro must never keep the actual portfolio behind its curtain.
+   if(idle>=3500){finish();return;}
    if(visibleTime>=15000)finish();
   },500);
   attempt();

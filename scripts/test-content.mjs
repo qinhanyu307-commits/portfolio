@@ -38,6 +38,8 @@ console.log('Catalog additions passed: legacy migration, multiple entries, SSR/c
 const player=structuredClone(sample);player.projects[3].href='https://qinhanyu307-commits.github.io/portfolio/watch/lookie/';player.projects[3].linkTarget='_self';validateContent(player);
 const playerJs=renderContent(await fs.readFile(new URL(rel,root),'utf8'),rel,player,base);new vm.Script(playerJs);
 const playerWorks=arrayAt(playerJs,'g=',';function h()',playerJs.indexOf('4312:')).data;
-assert.equal(playerWorks[3].linkTarget,'_self');assert.equal(playerWorks[3].href,player.projects[3].href);assert(playerJs.includes('window.open(e.href,e.linkTarget||"_blank"'));assert(!playerJs.includes('window.open(e.href,"_blank","noopener,noreferrer")'));assert(playerJs.includes('g[e].video&&n&&l.Ay.to(n,{opacity:0'));
+assert.equal(playerWorks[3].linkTarget,'_self');assert.equal(playerWorks[3].href,player.projects[3].href);assert(playerJs.includes('window.open(e.href,e.linkTarget||"_blank"'));assert(!playerJs.includes('window.open(e.href,"_blank","noopener,noreferrer")'));assert(playerJs.includes('g[e].video&&window.__PORTFOLIO_START_PREVIEW__?.('));assert(!playerJs.includes('g[e].video&&n&&l.Ay.to(n,{opacity:0'));
 player.projects[3].linkTarget='_top';assert.throws(()=>validateContent(player));
 console.log('Video link passed: same-tab target, saved player URL, cover preservation without hover video and invalid target rejection.');
+
+await import("./test-work-media.mjs");
