@@ -37,11 +37,13 @@
       "part": 4,
       "section": "part-4",
       "source": "购票链路3.jpg",
-      "file": "originals/04-7b60d0ec407c.jpg",
+      "file": "originals/04-f6d3916d504f.jpg",
       "width": 1920,
       "height": 12206,
-      "sha256": "7b60d0ec407c5ba7d9a922b66bc946bf228e01394922d840c90b04cd6353c28a",
-      "bytes": 3501085
+      "sha256": "f6d3916d504f946e7d6fc48ff230859e5101f204ac69b4c21e30ad7c1223832f",
+      "bytes": 3501039,
+      "sourceArchive": "新建文件夹.zip",
+      "sourceArchiveSha256": "f6e36e465f829bd3ef143cb9b0f93799ab4d8e611f740263b1d95e69219acf79"
     },
     {
       "part": 5,
