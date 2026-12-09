@@ -1,11 +1,11 @@
 (() => {
  const part=document.getElementById('part-9'),art=part?.querySelector('img');if(!art)return;
  const icons=[
-  {name:'首页',grey:[759,2571,80,77],selected:[201,3050,159,150],bg:[236,241,244]},
-  {name:'展演',grey:[894,2579,86,74],selected:[645,3050,171,145],bg:[236,241,244]},
-  {name:'圈子',grey:[1034,2579,95,72],selected:[199,2517,213,164],bg:[255,255,255]},
-  {name:'票夹',grey:[1177,2579,81,75],selected:[1075,3050,161,147],bg:[236,241,244]},
-  {name:'我的',grey:[1306,2575,80,80],selected:[1560,3045,159,156],bg:[236,241,244]}
+  {name:'首页',grey:[759,1061,80,77],selected:[201,1540,159,150],bg:[236,241,244]},
+  {name:'展演',grey:[894,1069,86,74],selected:[645,1540,171,145],bg:[236,241,244]},
+  {name:'圈子',grey:[1034,1069,95,72],selected:[199,1007,213,164],bg:[255,255,255]},
+  {name:'票夹',grey:[1177,1069,81,75],selected:[1075,1540,161,147],bg:[236,241,244]},
+  {name:'我的',grey:[1306,1065,80,80],selected:[1560,1535,159,156],bg:[236,241,244]}
  ];
  function crop(rect,transparent=false,bg){
   const [x,y,w,h]=rect,c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.drawImage(art,x,y,w,h,0,0,w,h);
@@ -14,10 +14,10 @@
  }
  async function mount(){
   await art.decode();if(part.querySelector('.icon-sequence'))return;
-  const stage=document.createElement('div');stage.className='icon-sequence';stage.style.top=(2560/art.naturalHeight*100)+'%';stage.setAttribute('role','img');stage.setAttribute('aria-label','首页、展演、圈子、票夹、我的图标依次亮起为粉色选中态，再恢复灰色');
+  const stage=document.createElement('div');stage.className='icon-sequence';stage.style.top=(1050/art.naturalHeight*100)+'%';stage.setAttribute('role','img');stage.setAttribute('aria-label','首页、展演、圈子、票夹、我的图标依次亮起为粉色选中态，再恢复灰色');
   const animations=[];
   icons.forEach((icon,index)=>{
-   const [x,y,w,h]=icon.grey,item=document.createElement('span');item.className='icon-sequence-item';item.dataset.icon=icon.name;Object.assign(item.style,{left:(x-750)/650*100+'%',top:(y-2560)/110*100+'%',width:w/650*100+'%',height:h/110*100+'%'});
+   const [x,y,w,h]=icon.grey,item=document.createElement('span');item.className='icon-sequence-item';item.dataset.icon=icon.name;Object.assign(item.style,{left:(x-750)/650*100+'%',top:(y-1050)/110*100+'%',width:w/650*100+'%',height:h/110*100+'%'});
    const grey=document.createElement('img'),pink=document.createElement('img');grey.src=crop(icon.grey);pink.src=crop(icon.selected,true,icon.bg);grey.alt=pink.alt='';grey.className='icon-sequence-grey';pink.className='icon-sequence-pink';item.append(grey,pink);stage.append(item);
    const offsets=[0,.0125,.15,.19,1],options={duration:8000,delay:index*1600,iterations:Infinity,easing:'linear',fill:'both'};
    animations.push(grey.animate(offsets.map((offset,i)=>({offset,opacity:[1,0,0,1,1][i]})),options));

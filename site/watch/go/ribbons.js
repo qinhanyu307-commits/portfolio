@@ -1,6 +1,6 @@
 (() => {
  const configurations=[
-  {id:'part-7',top:10180,pink:10212,black:10407,background:'#fff',stripe:197,grid:false},
+  {id:'part-7-continuation',top:2045,pink:2077,black:2272,background:'#fff',stripe:197,grid:false},
   {id:'part-10',top:1950,pink:1982,black:2177,background:'#f7f7f9',grid:true}
  ];
  const ns='http://www.w3.org/2000/svg';
