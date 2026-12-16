@@ -1,0 +1,4 @@
+/* Match the existing demo artwork rectangle on the original 1920 × 6455 grid. */
+.go-static-case #part-5{position:relative}
+.go-demo-video{position:absolute;left:45.0520833333%;top:88.0402788536%;width:49.7916666667%;aspect-ratio:956 / 702;margin:0;overflow:hidden;background:#15121c}
+.go-demo-video video{display:block;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
