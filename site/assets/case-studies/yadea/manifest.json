@@ -13,12 +13,14 @@
     },
     {
       "part": 2,
-      "source": "2.jpg",
-      "file": "originals/02-9a56fa9de519.jpg",
+      "source": "雅迪2.jpg",
+      "file": "originals/02-751d03f1e9a9.jpg",
       "width": 1920,
-      "height": 9759,
-      "sha256": "9a56fa9de519ce4090c2d72d9851c46fa4a58efcebb66b14ae740b04fb5e18fa",
-      "bytes": 5515450
+      "height": 9833,
+      "sha256": "751d03f1e9a9145f6a532135b8e58e1072e166ec43e924ee49d728a4afc91e24",
+      "bytes": 5386349,
+      "sourceArchive": "新建文件夹 (2).zip",
+      "sourceArchiveSha256": "3fff6af313ef0315642b8562070b92a86c990209273df627413f41db222a9833"
     },
     {
       "part": 3,
