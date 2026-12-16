@@ -1,119 +1,97 @@
 {
-  "source": "新建文件夹 (3).zip",
-  "archiveSha256": "9b613f5edba96e303c52468cd39a3291659f027e64cee3a90624c062eb285ed2",
+  "source": "新建文件夹.zip",
+  "archiveSha256": "58f80bb5311e4ba5de73af48377a30536db8899558db158504e969d51c145f9e",
   "encoding": "Original JPEG files copied byte-for-byte; no resizing or recompression",
   "parts": [
     {
       "part": 1,
       "section": "part-1",
       "source": "1-1.jpg",
-      "file": "originals/01-2c6ff633b599.jpg",
+      "file": "originals/01-33b857bc4ad3.jpg",
       "width": 1920,
-      "height": 5985,
-      "sha256": "2c6ff633b599aa0c555f9f508d8bede18096717b00fd6ed065622090eacf2c58",
-      "bytes": 2164151
+      "height": 10238,
+      "sha256": "33b857bc4ad3dee85ba96e0d649b1b1a47d157992446c08c1122d7ae9a78a980",
+      "bytes": 4647101
     },
     {
       "part": 2,
       "section": "part-2",
-      "source": "购票链路1.jpg",
-      "file": "originals/02-87e61f1a994d.jpg",
+      "source": "1-2.jpg",
+      "file": "originals/02-9d4d52a57531.jpg",
       "width": 1920,
-      "height": 8633,
-      "sha256": "87e61f1a994de15b060b7d7bfda3111fba283224f279f8e28fcdc007a8f7f070",
-      "bytes": 2510200
+      "height": 2880,
+      "sha256": "9d4d52a5753172f0f7570db92bc17a62ca8e811f63e19064e9adbe8e23d6db6b",
+      "bytes": 936394
     },
     {
       "part": 3,
       "section": "part-3",
-      "source": "购票链路2.jpg",
-      "file": "originals/03-03992bd9084f.jpg",
+      "source": "1-3.jpg",
+      "file": "originals/03-ab9d5c0c72bf.jpg",
       "width": 1920,
-      "height": 3671,
-      "sha256": "03992bd9084f4a8dd02201ff66d3aa5fc171b2ac9059d627bc805c97860229be",
-      "bytes": 954972
+      "height": 6518,
+      "sha256": "ab9d5c0c72bf74b3d0916a61cfe5cbaab179c3267ddbc2bd4b7bbfa748d950f3",
+      "bytes": 2287586
     },
     {
       "part": 4,
       "section": "part-4",
-      "source": "购票链路3.jpg",
-      "file": "originals/04-f6d3916d504f.jpg",
+      "source": "1-4.jpg",
+      "file": "originals/04-8c82b661a8e9.jpg",
       "width": 1920,
-      "height": 12206,
-      "sha256": "f6d3916d504f946e7d6fc48ff230859e5101f204ac69b4c21e30ad7c1223832f",
-      "bytes": 3501039,
-      "sourceArchive": "新建文件夹.zip",
-      "sourceArchiveSha256": "f6e36e465f829bd3ef143cb9b0f93799ab4d8e611f740263b1d95e69219acf79"
+      "height": 1739,
+      "sha256": "8c82b661a8e9e6fa9cd057f46a18ede4cfe3ef6aad8f18ae02981a0dd34c4cde",
+      "bytes": 448089
     },
     {
       "part": 5,
       "section": "part-5",
-      "source": "社区链路1.jpg",
-      "file": "originals/05-d1182cf016f7.jpg",
+      "source": "1-5.jpg",
+      "file": "originals/05-35af8e443be4.jpg",
       "width": 1920,
-      "height": 13348,
-      "sha256": "d1182cf016f799f9cff6d70470cca431323bdfc51353488b4c5cbc543ee75a1c",
-      "bytes": 3572382
+      "height": 6455,
+      "sha256": "35af8e443be4979dc668a5a14e6bebd5d31f2923e958098670710cfeb17ebc89",
+      "bytes": 2973470
     },
     {
       "part": 6,
       "section": "part-6",
-      "source": "社区链路2.jpg",
-      "file": "originals/06-0b6191f76c33.jpg",
+      "source": "2-1.jpg",
+      "file": "originals/06-e1a0297f22d5.jpg",
       "width": 1920,
-      "height": 4923,
-      "sha256": "0b6191f76c33d1ead967bc97977bb34a0e003241aba0bbf13386319804b02cd7",
-      "bytes": 1973998
+      "height": 5833,
+      "sha256": "e1a0297f22d5b38873e4aad10e3df24ec54a7aea4355bd33c208687b322bf869",
+      "bytes": 1915395
     },
     {
       "part": 7,
       "section": "part-7",
-      "source": "社区链路3.jpg",
-      "file": "originals/07-eda13dcf0015.jpg",
+      "source": "2-2.jpg",
+      "file": "originals/07-e9a01bae2350.jpg",
       "width": 1920,
-      "height": 8125,
-      "sha256": "eda13dcf001567bb79a718173137db4ea03f2404ed05c5426f3332ba01fa4e7b",
-      "bytes": 2491337
+      "height": 1535,
+      "sha256": "e9a01bae2350a292f58d38492108103934669e048c686be2c0c76072a137a7d2",
+      "bytes": 737780
     },
     {
       "part": 8,
-      "section": "part-7-continuation",
-      "source": "社区链路3-1.jpg",
-      "file": "originals/07b-6a99f3513919.jpg",
+      "section": "part-8",
+      "source": "2-3.jpg",
+      "file": "originals/08-e86c49fb2661.jpg",
       "width": 1920,
-      "height": 14909,
-      "sha256": "6a99f35139197416bfd0687f3ed0c1574e2a341357b6d80926a6182084e75d93",
-      "bytes": 4287151
+      "height": 4926,
+      "sha256": "e86c49fb2661b672290e0a828acc3306251bdaa7a89f233016dbdd18deaabd68",
+      "bytes": 1937711
     },
     {
       "part": 9,
-      "section": "part-8",
-      "source": "视觉1.jpg",
-      "file": "originals/08-fb2067280e50.jpg",
-      "width": 1920,
-      "height": 11291,
-      "sha256": "fb2067280e50a623d3e7fc183149a9cdcad831181d62c04b4082f401869af29f",
-      "bytes": 2909757
-    },
-    {
-      "part": 10,
       "section": "part-9",
-      "source": "视觉2.jpg",
-      "file": "originals/09-8f55957adcc5.jpg",
+      "source": "2-4.jpg",
+      "file": "originals/09-3a6797319c14.jpg",
       "width": 1920,
-      "height": 2526,
-      "sha256": "8f55957adcc5f9ae81537a6cca5ceacf5e323276a69d363251d014eb51dcff1b",
-      "bytes": 522020
-    },
-    {
-      "part": 11,
-      "section": "part-10",
-      "source": "视觉3.jpg",
-      "file": "originals/10-26dc28fa2032.jpg",
-      "width": 1920,
-      "height": 10218,
-      "sha256": "26dc28fa203202fdd6c3a92ed062646dee92a5ceb7889607dbd74d8b5e2583a1",
-      "bytes": 4725208
+      "height": 6378,
+      "sha256": "3a6797319c141bffc0c4a3b4aac1661868c111fce37e3810d097dadb3bd41992",
+      "bytes": 3095602
     }
   ]
 }
