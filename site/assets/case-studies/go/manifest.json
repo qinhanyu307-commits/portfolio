@@ -7,11 +7,13 @@
       "part": 1,
       "section": "part-1",
       "source": "1-1.jpg",
-      "file": "originals/01-33b857bc4ad3.jpg",
+      "file": "originals/01-072429d15cf9.jpg",
       "width": 1920,
       "height": 10238,
-      "sha256": "33b857bc4ad3dee85ba96e0d649b1b1a47d157992446c08c1122d7ae9a78a980",
-      "bytes": 4647101
+      "sha256": "072429d15cf9b89572b650f143e60b30bb0b9843fca95be73b29312f44b1019c",
+      "bytes": 4652937,
+      "sourceArchive": "新建文件夹 (2).zip",
+      "sourceArchiveSha256": "7f78faab181cfed8c5803211ec1ffaf40f76937c34fce874363d5b231bcdffe4"
     },
     {
       "part": 2,
