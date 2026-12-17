@@ -4,9 +4,9 @@
  const node=(tag,attributes={})=>{const e=document.createElementNS(ns,tag);for(const [key,v] of Object.entries(attributes))e.setAttribute(key,v);return e;};
  async function mount(){
   await art.decode();if(part.querySelector('.case-search-motion'))return;
-  const stage=document.createElement('div');stage.className='case-search-motion';stage.style.top=(2480/Number(art.getAttribute('height'))*100)+'%';stage.dataset.phase='ready';stage.dataset.period='8000';stage.setAttribute('role','img');stage.setAttribute('aria-label','ZOUQI GO 搜索栏：逐字输入后 Search 按钮按压回弹');
+  const stage=document.createElement('div');stage.className='case-search-motion';stage.style.top=(2416/Number(art.getAttribute('height'))*100)+'%';stage.dataset.phase='ready';stage.dataset.period='8000';stage.setAttribute('role','img');stage.setAttribute('aria-label','ZOUQI GO 搜索栏：逐字输入后 Search 按钮按压回弹');
   const svg=node('svg',{viewBox:'0 0 1720 130','aria-hidden':'true'});
-  svg.append(node('rect',{width:1720,height:130,fill:'#000'}),node('rect',{x:13,y:21,width:1430,height:80,rx:40,fill:'#fff'}));
+  svg.append(node('rect',{width:1720,height:130,fill:'#0b0b0b'}),node('rect',{x:13,y:21,width:1430,height:80,rx:40,fill:'#fff'}));
   const text=node('text',{class:'case-search-typed',x:728,y:72,fill:'#444','font-family':'Arial, Helvetica, sans-serif','font-size':34});text.textContent=value;svg.append(text);
   const caret=node('line',{class:'case-search-caret',x1:728,x2:728,y1:44,y2:79,stroke:'#444','stroke-width':2});svg.append(caret);
   const button=node('g',{class:'case-search-key'}),key=node('rect',{x:1475,y:21,width:218,height:80,rx:40,fill:basePink}),label=node('text',{x:1584,y:72,fill:'#fff','text-anchor':'middle','font-family':'Arial, Helvetica, sans-serif','font-size':34});label.textContent='Search';button.append(key,label);svg.append(button);
