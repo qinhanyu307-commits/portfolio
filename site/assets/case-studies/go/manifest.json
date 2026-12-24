@@ -49,13 +49,13 @@
       "part": 5,
       "section": "part-5",
       "source": "1-5.jpg",
-      "file": "originals/05-1-5-83dc1f4dd170.jpg",
+      "file": "originals/05-1-5-67b5dcc7436d.jpg",
       "width": 1920,
       "height": 6455,
-      "sha256": "35af8e443be4979dc668a5a14e6bebd5d31f2923e958098670710cfeb17ebc89",
-      "bytes": 2973470,
+      "sha256": "4b9e9484c44fae857ee6357d0e117881f6a8b0b6a80aeab6cad8fd87ee4c537e",
+      "bytes": 2973742,
       "sourceArchive": "1-5.zip",
-      "sourceArchiveSha256": "83dc1f4dd1700377bb5b6160eef2bdb3886ef8202df1ab1383ac9ad272210488",
+      "sourceArchiveSha256": "67b5dcc7436d02c40ba29ed35e58c30ad6f8457c229559d952d5599afe8b0693",
       "deliveryLossless": true
     },
     {
