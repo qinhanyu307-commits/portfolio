@@ -15,10 +15,10 @@ def encode(job):
  outdir=base/'delivery';outdir.mkdir(exist_ok=True)
  for width in WIDTHS:
   height=round(im.height*width/im.width);render=im if width==im.width else im.resize((width,height),Image.Resampling.LANCZOS)
-  data=BytesIO();render.save(data,'WEBP',quality=94,method=5);binary=data.getvalue();digest=sha256(binary).hexdigest()
+  data=BytesIO();render.save(data,'WEBP',method=5,**({'lossless':True} if part.get('deliveryLossless') else {'quality':94}));binary=data.getvalue();digest=sha256(binary).hexdigest()
   filename=f'delivery/{src.stem}-{width}-{digest[:10]}.webp';(base/filename).write_bytes(binary)
   variants.append({'file':filename,'width':width,'height':height,'bytes':len(binary),'sha256':digest})
- return case,{'original':part['file'],'width':im.width,'height':im.height,'variants':variants,'originalBytes':src.stat().st_size}
+ return case,{'original':part['file'],'width':im.width,'height':im.height,'variants':variants,'originalBytes':src.stat().st_size,**({'lossless':True} if part.get('deliveryLossless') else {})}
 def main():
  jobs=[];results={case:[] for case in CASES}
  for case in CASES:
